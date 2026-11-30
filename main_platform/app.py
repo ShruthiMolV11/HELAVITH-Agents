@@ -52,7 +52,7 @@ with st.container(key="site_header"):
             with st.container(key="theme_switch"):
                 light_col, dark_col = st.columns(2, gap=None)
                 with light_col:
-                    if st.button("☀️  Light", key="theme_light", use_container_width=True, type="primary" if st.session_state.theme == "Light" else "secondary"):
+                    if st.button("☼  Light", key="theme_light", use_container_width=True, type="primary" if st.session_state.theme == "Light" else "secondary"):
                         st.session_state.theme = "Light"
                         st.rerun()
                 with dark_col:

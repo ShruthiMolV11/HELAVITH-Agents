@@ -105,7 +105,7 @@ def _show_result(integration_notices: list[str], journey: str) -> None:
 
 
 def render_home() -> None:
-    _hero("AI-POWERED BUSINESS INTELLIGENCE & GUIDANCE", "Every great business", "starts somewhere.", "Whether you have an idea, need inspiration, or want to grow your business — your next step starts here.", "🌱")
+    _hero("AI-POWERED BUSINESS INTELLIGENCE & GUIDANCE", "Every great business", "starts with a Spark.", "Whether you have an idea, need inspiration, or want to grow your business — your next step starts here.", "🌱")
     st.html("<div class='section-kicker'>Choose your business journey</div>")
     journeys = [
         ("startup", "💡", "I Have a Business Idea", "Turn your idea into a practical business plan. Validate it, understand requirements, plan finances and explore funding.", "Explore my idea"),
@@ -134,8 +134,8 @@ def render_startup(profile: dict[str, Any], coordinator: Any, integration_notice
     left, right = st.columns([3.2, 1], gap="medium")
     with left:
         with st.container(key="startup_chat_card", border=True):
-            st.html("<div class='agent-header'><div class='agent-avatar'>✦</div><div><b>StartupMate AI</b><br/><small>Your intelligent startup guide</small></div></div>")
-            st.html("<div class='insight'>Hi! I’m StartupMate, your business guide. Share your idea or ask a question. We’ll work through the practical steps together.</div>")
+            st.html("<div class='agent-header'><div class='agent-avatar'>✦</div><div><b>VentureVista AI</b><br/><small>Your intelligent startup guide</small></div></div>")
+            st.html("<div class='insight'>Hi! I’m VentureVista, your business guide. Share your idea or ask a question. We’ll work through the practical steps together.</div>")
             st.markdown("**You can ask:** `Is this idea viable?` · `How much investment will I need?` · `How do I find first customers?`")
             with st.form("startup_intake"):
                 request = st.text_area("Tell us about your business idea", placeholder="Example: I want to sell homemade millet snacks in my city…", height=90)

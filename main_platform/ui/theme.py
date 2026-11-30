@@ -8,16 +8,20 @@ def apply_theme(theme: str) -> None:
     if dark:
         bg, card, card2, elevated = "#172A2B", "#203738", "#294344", "#294344"
         text, muted, border, accent = "#EAF4F2", "#A8C2BF", "#365253", "#10B59A"
+        field_border = "#496361"
         nav_shell, hover = "#203738", "#294344"
         toggle_border = "#496361"
+        toggle_shell = "#0b3435"
         brand_primary, brand_rest, brand_tagline = "#2CDBC7", "#FFFFFF", "#B8D8D4"
         color_scheme = "dark"
     else:
         # Preserve the existing light theme.
         bg, card, card2, elevated = "#f5f8f7", "#ffffff", "#eaf7f4", "#ffffff"
         text, muted, border, accent = "#14243a", "#64748b", "#d9e8e6", "#16a085"
+        field_border = "#cbd5d1"
         nav_shell, hover = "#f2f8f6", "#e2f3ee"
         toggle_border = "#cbded9"
+        toggle_shell = "#f1f7f5"
         brand_primary, brand_rest, brand_tagline = "#0FAE98", "#14243A", "#64748B"
         color_scheme = "light"
     light_input_css = "" if dark else """
@@ -41,11 +45,11 @@ def apply_theme(theme: str) -> None:
     [data-baseweb="popover"] [data-baseweb="input"] > div,
     [data-baseweb="popover"] [data-baseweb="textarea"] > div,
     [data-baseweb="popover"] [data-baseweb="select"] > div {
-      border:1px solid #111!important;box-shadow:none!important;outline:none!important;
+      border:1px solid var(--field-border)!important;box-shadow:none!important;outline:none!important;
     }
     [data-baseweb="input"] > div:focus-within,[data-baseweb="textarea"] > div:focus-within,
     [data-baseweb="select"] > div:focus-within {
-      border:1px solid #111!important;box-shadow:none!important;outline:none!important;
+      border:1px solid var(--field-border)!important;box-shadow:none!important;outline:none!important;
     }
     [data-baseweb="input"] > div > div,[data-baseweb="textarea"] > div > div {border:0!important;box-shadow:none!important;}
     [data-testid="stAppViewContainer"] input:not([type="checkbox"]),
@@ -66,6 +70,16 @@ def apply_theme(theme: str) -> None:
     [data-testid="stPopoverBody"] [data-baseweb="select"] [role="combobox"],
     [data-baseweb="popover"] [data-baseweb="select"] [role="combobox"] {
       background:#fff!important;color:#000!important;-webkit-text-fill-color:#000!important;border:0!important;
+    }
+    [data-testid="stAppViewContainer"] [data-baseweb="select"] > div > div,
+    [data-testid="stPopoverBody"] [data-baseweb="select"] > div > div,
+    [data-baseweb="popover"] [data-baseweb="select"] > div > div {
+      background:#fff!important;background-color:#fff!important;
+    }
+    [data-testid="stAppViewContainer"] [data-baseweb="select"] svg,
+    [data-testid="stPopoverBody"] [data-baseweb="select"] svg,
+    [data-baseweb="popover"] [data-baseweb="select"] svg {
+      color:#000!important;fill:#000!important;stroke:#000!important;
     }
     [data-testid="stAppViewContainer"] [data-testid="stNumberInput"] button,
     [data-testid="stPopoverBody"] [data-testid="stNumberInput"] button,
@@ -104,7 +118,7 @@ def apply_theme(theme: str) -> None:
       color-scheme:{color_scheme};
       --bg:{bg}; --card:{card}; --card2:{card2}; --elevated:{elevated};
       --ink:{text}; --muted:{muted}; --line:{border}; --teal:{accent};
-      --hover:{hover}; --nav-shell:{nav_shell}; --toggle-border:{toggle_border};
+      --hover:{hover}; --nav-shell:{nav_shell}; --toggle-border:{toggle_border}; --toggle-shell:{toggle_shell}; --field-border:{field_border};
       --toggle-active-bg:#10B59A; --toggle-active-border:#10B59A;
       --brand-primary:{brand_primary}; --brand-rest:{brand_rest}; --brand-tagline:{brand_tagline};
     }}
@@ -113,6 +127,12 @@ def apply_theme(theme: str) -> None:
     [data-testid="stHeader"] {{ background:var(--bg)!important; }}
     [data-testid="stSidebar"] {{ background:#073B3B!important;border-right:1px solid #145653; }}
     [data-testid="stSidebar"] > div:first-child {{ background:#073B3B!important; }}
+    [data-testid="stSidebarCollapsedControl"], [data-testid="collapsedControl"],
+    [data-testid="stSidebarCollapseButton"], [data-testid="stHeader"] button[kind="header"] {{
+      background:#073B3B!important;color:#fff!important;border:1px solid #145653!important;border-radius:0 0 9px 0!important;
+    }}
+    [data-testid="stSidebarCollapsedControl"] svg, [data-testid="collapsedControl"] svg,
+    [data-testid="stSidebarCollapseButton"] svg, [data-testid="stHeader"] button[kind="header"] svg {{ color:#fff!important;stroke:#fff!important; }}
     [data-testid="stSidebar"] [data-testid="stMarkdownContainer"],[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {{ color:#fff!important; }}
     [data-testid="stSidebar"] h1,[data-testid="stSidebar"] h2,[data-testid="stSidebar"] h3,[data-testid="stSidebar"] h4,[data-testid="stSidebar"] p {{ color:#fff!important; }}
     [data-testid="stSidebar"] [data-testid="stButton"] button {{ min-height:42px;text-align:left!important;justify-content:flex-start!important;background:#0b4a48!important;color:#fff!important;border:1px solid #216b65!important;border-radius:11px!important;font-size:12px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }}
@@ -124,7 +144,10 @@ def apply_theme(theme: str) -> None:
     .history-brand small {{ display:block;margin-top:4px;color:#b8d8d4;font-size:9px;white-space:nowrap; }}
     section.main > div.block-container {{ max-width:1440px;padding:1rem clamp(1rem,3vw,2.5rem) 2.5rem; }}
     .st-key-site_header {{ border-bottom:1px solid var(--line);padding:4px 0 10px;margin-bottom:8px; }}
-    h1,h2,h3,h4 {{ color:var(--ink)!important;letter-spacing:-.025em; }}
+    h1,h2,h3,h4,h5,h6,
+    [data-testid="stMarkdownContainer"] h1,[data-testid="stMarkdownContainer"] h2,
+    [data-testid="stMarkdownContainer"] h3,[data-testid="stMarkdownContainer"] h4,
+    [data-testid="stMarkdownContainer"] h5,[data-testid="stMarkdownContainer"] h6 {{ color:var(--ink)!important;letter-spacing:-.025em; }}
     p,li,label,[data-testid="stMarkdownContainer"] {{ color:var(--ink); }}
     [data-testid="stCaptionContainer"] {{ color:var(--muted)!important; }}
 
@@ -135,15 +158,13 @@ def apply_theme(theme: str) -> None:
     .brand-copy small {{ display:block;color:var(--brand-tagline);font-size:10px;font-weight:550;letter-spacing:.01em;margin-top:4px; }}
     .breadcrumb {{ color:var(--muted);font-size:13px;padding:4px 0 12px; }}
     .breadcrumb b {{ color:var(--ink); }}
-    .st-key-theme_switch [data-testid="stHorizontalBlock"] {{ display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:0!important;width:max-content!important;padding:3px;background:var(--nav-shell)!important;border:1px solid var(--toggle-border)!important;border-radius:999px!important; }}
+    .st-key-theme_switch [data-testid="stHorizontalBlock"] {{ display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:0!important;width:max-content!important;padding:2px;background:var(--toggle-shell)!important;border:1px solid var(--toggle-border)!important;border-radius:999px!important; }}
     .st-key-theme_switch [data-testid="column"] {{ min-width:0!important;width:auto!important;flex:0 0 auto!important;padding:0!important; }}
     .st-key-theme_switch [data-testid="stElementContainer"] {{ width:auto!important;flex:0 0 auto!important; }}
     .st-key-theme_switch [data-testid="stButton"],.st-key-theme_switch div.stButton {{ width:auto!important;margin:0!important;padding:0!important; }}
-    .st-key-theme_switch button {{ width:auto!important;min-width:68px;min-height:30px;padding:5px 9px!important;border:0!important;background:transparent!important;color:var(--ink)!important;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:none!important; }}
-    .st-key-theme_switch [data-testid="column"]:first-child button {{ border-radius:999px 0 0 999px!important; }}
-    .st-key-theme_switch [data-testid="column"]:last-child button {{ border-radius:0 999px 999px 0!important; }}
+    .st-key-theme_switch button {{ width:auto!important;min-width:60px;min-height:26px;padding:4px 10px!important;border:0!important;border-radius:999px!important;background:transparent!important;color:var(--ink)!important;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:none!important;transition:background-color .16s ease,color .16s ease; }}
     .st-key-theme_switch button[kind="secondary"] {{ background:transparent!important;color:var(--ink)!important;border:0!important; }}
-    .st-key-theme_switch button[kind="primary"],.st-key-theme_switch [data-testid="column"] button[kind="primary"] {{ background:var(--toggle-active-bg)!important;color:#fff!important;border:1px solid var(--toggle-active-border)!important;border-radius:999px!important;box-shadow:0 0 0 1px rgba(16,181,154,.12)!important; }}
+    .st-key-theme_switch button[kind="primary"],.st-key-theme_switch [data-testid="column"] button[kind="primary"] {{ background:var(--toggle-active-bg)!important;color:#fff!important;border:1px solid var(--toggle-active-border)!important;border-radius:999px!important;box-shadow:none!important; }}
     button[data-testid="stPopoverButton"] {{ min-height:36px;background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:999px!important;font-size:12px;font-weight:650;white-space:nowrap; }}
 
     .hero {{ background:radial-gradient(circle at 78% 30%,rgba(16,181,154,.18),transparent 30%),linear-gradient(120deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:24px;padding:34px 38px;margin:8px 0 20px;min-height:255px;position:relative;overflow:hidden; }}
@@ -168,15 +189,26 @@ def apply_theme(theme: str) -> None:
     [data-testid="stMetric"] {{ background:var(--card)!important;border:1px solid var(--line);border-radius:15px;padding:14px 16px; }}
     [data-testid="stMetricLabel"],[data-testid="stMetricValue"] {{ color:var(--ink)!important; }}
     [data-testid="stExpander"] {{ width:100%;background:var(--card)!important;border:1px solid var(--line)!important;border-radius:14px!important;overflow:hidden;margin:7px 0!important; }}
-    [data-testid="stExpander"] summary {{ color:var(--ink)!important;font-weight:750!important;padding:10px 14px!important; }}
+    [data-testid="stExpander"] summary,
+    [data-testid="stExpander"] [data-testid="stExpanderHeader"] {{ background:var(--card)!important;color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important;font-weight:750!important;padding:10px 14px!important; }}
+    [data-testid="stExpander"] summary *,
+    [data-testid="stExpander"] [data-testid="stExpanderHeader"] * {{ color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important; }}
     [data-testid="stExpander"] [data-testid="stExpanderDetails"] {{ padding:10px 16px 16px!important;color:var(--ink)!important; }}
     [class*="st-key-report_section_"] {{ display:block!important;width:100%!important;margin:0 0 12px!important; }}
     div.stButton > button[kind="primary"],button[data-testid="stBaseButton-primary"],[data-testid="stFormSubmitButton"] button {{ background:#10B59A!important;border:1px solid #10B59A!important;color:#fff!important;border-radius:999px;font-weight:750; }}
     div.stButton > button[kind="primary"]:hover,button[data-testid="stBaseButton-primary"]:hover,[data-testid="stFormSubmitButton"] button:hover {{ background:#0c9f87!important;border-color:#0c9f87!important;color:#fff!important; }}
     div.stButton > button[kind="secondary"],button[data-testid="stBaseButton-secondary"] {{ background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:12px;font-weight:600; }}
     div.stButton > button[kind="secondary"]:hover,button[data-testid="stBaseButton-secondary"]:hover {{ background:var(--hover)!important;border-color:var(--teal)!important;color:var(--ink)!important; }}
-    [data-baseweb="input"] > div,[data-baseweb="textarea"] > div,[data-baseweb="select"] > div {{ background:var(--card)!important;border-color:var(--line)!important;color:var(--ink)!important; }}
-    [data-baseweb="input"] input,[data-baseweb="textarea"] textarea,[data-baseweb="select"] input {{ background:transparent!important;color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important; }}
+    [data-baseweb="input"] > div,[data-baseweb="textarea"] > div,[data-baseweb="select"] > div {{ background:var(--card)!important;border:1px solid var(--field-border)!important;border-bottom:1px solid var(--field-border)!important;border-radius:8px!important;box-shadow:none!important;outline:none!important;color:var(--ink)!important; }}
+    [data-baseweb="input"] > div::before,[data-baseweb="input"] > div::after,
+    [data-baseweb="textarea"] > div::before,[data-baseweb="textarea"] > div::after,
+    [data-baseweb="select"] > div::before,[data-baseweb="select"] > div::after {{ border:0!important;border-bottom:0!important;box-shadow:none!important; }}
+    [data-baseweb="input"] > div > *,[data-baseweb="textarea"] > div > *,[data-baseweb="select"] > div > * {{ border-bottom:0!important;box-shadow:none!important;outline:0!important; }}
+    [data-baseweb="input"] [class*="st-emotion-cache"],[data-baseweb="textarea"] [class*="st-emotion-cache"],
+    [data-baseweb="select"] [class*="st-emotion-cache"] {{ border-bottom:0!important;box-shadow:none!important;outline:0!important;line-height:normal!important; }}
+    [data-baseweb="input"] > div:focus-within,[data-baseweb="textarea"] > div:focus-within,[data-baseweb="select"] > div:focus-within {{ border-color:var(--teal)!important;box-shadow:0 0 0 1px var(--teal)!important;outline:none!important; }}
+    [data-baseweb="input"] > div > div,[data-baseweb="textarea"] > div > div,[data-baseweb="select"] > div > div {{ border:0!important;box-shadow:none!important;outline:none!important; }}
+    [data-baseweb="input"] input,[data-baseweb="textarea"] textarea,[data-baseweb="select"] input,[data-testid="stNumberInput"] input {{ background:transparent!important;color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important;line-height:normal!important; }}
     [data-baseweb="select"] svg {{ fill:var(--muted)!important; }}
     [data-baseweb="popover"] *,[role="listbox"] * {{ color:var(--ink); }}
     [data-testid="stWidgetLabel"] p {{ color:var(--ink)!important; }}
